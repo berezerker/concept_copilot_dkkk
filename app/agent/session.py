@@ -26,6 +26,10 @@ class Session:
         self.history = []          # сообщения диалога (формат OpenAI) без system
         self.plan = None
         self.lock = threading.Lock()
+        self.chat_lock = threading.Lock()
+        self.pending_clarification = None
+        self.clarifications = []
+        self.active_scenario_id = None
         self.base_cache = {}       # ref -> значения базы после сходимости
         self.results = []          # результаты стресс-прогонов (для выгрузки)
         self.scenario_plans = {}   # проверенные планы текущей загрузки
@@ -41,6 +45,9 @@ class Session:
         self.client = None         # LLM текущего хода (для эксперта и заключения)
 
     def load(self, src_path: str, filename: str, cache_dir: str, engine_kind: str | None, progress=None):
+        self.pending_clarification = None
+        self.clarifications.clear()
+        self.active_scenario_id = None
         self.scenario_plans.clear()
         self.verified_scenarios.clear()
         self.credit_review_rows = None

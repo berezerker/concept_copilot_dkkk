@@ -126,7 +126,8 @@ def t_update_plan(s, a, emit):
         raise ValueError("Для пропущенного шага нужна причина в note")
     if status == "done":
         evidence = getattr(s, "evidence", [])[getattr(s, "_plan_evidence_start", 0):]
-        work = next((e for e in reversed(evidence) if e["ok"] and e["tool"] not in ("create_plan", "update_plan")), None)
+        work = next((e for e in reversed(evidence) if e["ok"] and e["tool"] not in (
+            "create_plan", "update_plan", "ask_user")), None)
         if work is None:
             raise ValueError("Для завершения шага сначала получи успешный результат инструмента модели в текущем плане")
         st["evidence"] = {"id": work["id"], "tool": work["tool"]}

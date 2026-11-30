@@ -29,42 +29,6 @@
   .assistant-dock{display:contents}
   .chat-wrap{flex:1;overflow-y:auto;padding:16px 22px}
   .chat{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
-  .credit-workbench{overflow-wrap:anywhere}
-  .credit-workbench .review-heading{padding:0 0 15px}
-  .credit-workbench nav{display:flex;gap:24px;border-bottom:1px solid var(--border)}
-  .credit-workbench nav button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:11px 0;font-size:14px;color:#526274}
-  .credit-workbench nav button[aria-current="step"]{border-bottom-color:var(--blue);color:var(--blue);font-weight:700}
-  .credit-workbench section[data-stage]{padding:22px 0 0}
-  .credit-workbench :is(h2,h3,h4){margin:0 0 6px}
-  .credit-workbench h2{font-size:clamp(22px,3vw,30px);line-height:1.16;letter-spacing:-.025em}
-  .credit-workbench h3{font-size:17px}
-  .credit-workbench :is(p,ul,.scenario-actions,details,fieldset){margin:8px 0}
-  .credit-workbench ul{padding-inline-start:20px}
-  .credit-workbench .review-finding{padding:9px 0;border-top:1px solid var(--border)}
-  .credit-workbench .review-primary{background:var(--blue);color:white;border-color:var(--blue)}
-  .credit-workbench .review-primary:hover{background:var(--blue-dark);color:white}
-  .review-focus,.review-section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px}
-  .review-focus[data-difference]{border-left:3px solid #bf8026}
-  .review-focus p{line-height:1.5}
-  .review-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .review-context,.review-source{font-size:12px;color:#526274;line-height:1.5}
-  .credit-workbench .review-text-link{border:0;background:transparent;padding:0;text-decoration:underline}
-  .review-evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
-  .review-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:9px;margin:16px 0 8px}
-  .review-number{min-width:0;background:#f7f9fc;border:1px solid var(--border);border-radius:8px;padding:10px 12px}
-  .review-number dt{color:#43546a;font-size:12px;line-height:1.35}
-  .review-number strong{display:block;font-size:21px;line-height:1.4;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
-  .review-number small{color:#526274;font-size:11px}
-  .review-section{margin-top:12px}
-  .review-section > summary{font-weight:600;color:var(--text)}
-  .review-section :is(input:not([type=checkbox]),select){border:1px solid #c3cdda;border-radius:6px;padding:6px 8px;font:inherit;color:var(--text)}
-  .review-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 12px}
-  .review-fields label :is(select,input){display:block;width:100%;margin-top:4px}
-  .credit-workbench label{display:block;margin:6px 0}
-  .credit-workbench :is(select,input){max-width:100%}
-  .credit-workbench fieldset{border:1px solid var(--border);border-radius:8px;padding:8px;min-width:0}
-  .credit-workbench .review-periods{display:flex;gap:3px 14px;flex-wrap:wrap}
-  .credit-workbench .scenario-builder{margin:10px 0 0;box-shadow:none}
   .advanced-tools{margin-top:12px}
   .agent-settings{position:relative}
   .agent-settings summary{padding:5px 8px}
@@ -120,8 +84,8 @@
   table.t td.n{font-family:var(--mono);text-align:right;white-space:nowrap;font-size:11.5px}
   .chart{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:#fff;overflow-x:auto}
   .chart h4{font-size:12px;color:var(--muted);margin-bottom:4px}
-  .scenario-builder,.model-explorer,.model-intro{padding:16px;display:grid;gap:14px}
-  .scenario-builder h3,.model-explorer h3,.model-intro h3{font-size:15px;margin-bottom:5px}
+  .scenario-builder,.model-explorer{padding:16px;display:grid;gap:14px}
+  .scenario-builder h3,.model-explorer h3{font-size:15px;margin-bottom:5px}
   .scenario-builder fieldset{border:1px solid var(--border);border-radius:10px;padding:10px 12px;min-width:0}
   .scenario-builder legend{font-size:12px;font-weight:600;padding:0 5px}
   .scenario-row,.scenario-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
@@ -199,24 +163,6 @@
   .rules td input[type=checkbox]{width:auto}
   button.primary{background:var(--blue);color:#fff;border:none;border-radius:8px;padding:9px 18px;font-weight:700;cursor:pointer}
   button.primary:disabled{opacity:.5}
-  /* демо-тур */
-  .tour-block{position:fixed;inset:0;z-index:1000}
-  .tour-hole{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(10,20,40,.66),0 0 0 3px rgba(120,170,255,.9);transition:all .35s cubic-bezier(.4,.1,.2,1);z-index:1001;pointer-events:none}
-  .tour-pop{position:fixed;z-index:1002;width:360px;max-width:calc(100vw - 24px);background:#fff;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.35);padding:16px 18px;transition:top .35s,left .35s;animation:fade .25s}
-  .tour-pop .stage{font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--blue)}
-  .tour-pop h3{font-size:15.5px;margin:4px 0 6px}
-  .tour-pop p{font-size:13px;line-height:1.55;color:#3d4753}
-  .tour-pop ul{margin:6px 0 0 18px;font-size:12.5px;line-height:1.55;color:#3d4753}
-  .tour-nav{display:flex;align-items:center;gap:6px;margin-top:12px}
-  .tour-nav button{white-space:nowrap}
-  .tour-dots{display:flex;gap:4px;margin-right:auto}
-  .tour-dots i{width:6px;height:6px;border-radius:50%;background:#d5dce6}.tour-dots i.on{background:var(--blue);width:16px;border-radius:4px}
-  .cjm{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:6px 0}
-  .cjm .st{background:#f6f9ff;border:1px solid #dbe6f7;border-radius:12px;padding:10px 8px;text-align:center;position:relative;cursor:pointer;transition:transform .15s}
-  .cjm .st:hover{transform:translateY(-2px);border-color:var(--blue)}
-  .cjm .st .ic{font-size:22px}.cjm .st b{display:block;font-size:12px;margin-top:4px}.cjm .st span{display:block;font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.35}
-  .cjm .st:not(:last-child)::after{content:'→';position:absolute;right:-9px;top:38%;color:#9fb3d1;font-weight:700}
-  .demo-tag{font-size:10.5px;font-weight:800;background:#fdf0dc;color:#9a5a00;border-radius:6px;padding:2px 7px;margin-left:6px}
   @keyframes fade{from{opacity:0}to{opacity:1}}
   .busy{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;background:rgba(255,255,255,.14);border-radius:14px;padding:4px 10px;cursor:pointer;max-width:420px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .busy i{width:8px;height:8px;border-radius:50%;background:#5fe08f;flex-shrink:0}
@@ -233,47 +179,69 @@
   .log-list .t{color:#6c8199;margin-right:6px}.log-list .s{display:inline-block;min-width:66px;color:#7fb2ff;margin-right:4px}
   .log-list .lv-error{color:#ff8a80}.log-list .lv-warn{color:#ffd166}
   .log-list .src-llm .s{color:#c3a6ff}.log-list .src-engine .s{color:#7fe0b0}.log-list .src-op .s{color:#ffd166}
-  @media (max-width:900px){ .cjm{grid-template-columns:repeat(2,1fr)} .cjm .st::after{display:none} }
   @keyframes spin{to{transform:rotate(360deg)}}
   @media (max-width:900px){ aside{display:none} aside.show{display:block;position:fixed;inset:0;z-index:20;width:auto} .msg-user{max-width:92%} header input[type=text]{width:120px} }
-  .workspace-enabled{background:#f6f8fb}
-  .workspace-enabled > header{background:#fff;color:var(--text);border-bottom:1px solid var(--border);gap:9px 14px;padding:10px 20px}
-  .workspace-enabled > header h1{white-space:normal}
-  .workspace-enabled > header :is(.badge,.busy){background:#eef3f9;color:#43546a}
-  .workspace-enabled > header .btn-demo{background:#fff;color:#375072;border-color:#c9d6ea}
-  .workspace-enabled > header .btn-demo:hover{background:#f2f6fc}
-  .workspace-enabled .main{display:block;position:relative}
-  .workspace-enabled aside{display:none}
-  .workspace-enabled aside.show{display:block;position:absolute;inset:10px 18px auto auto;width:min(360px,calc(100% - 36px));min-width:0;max-height:calc(100% - 20px);z-index:6;border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 32px #192c4126}
-  .workspace-enabled .aside-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-  .workspace-enabled #drop{width:100%;font:inherit;color:inherit}
-  .workspace-enabled .chatcol{height:100%;position:relative}
-  .workspace-enabled #workspace{flex:1;min-height:0;overflow:auto}
-  .workspace-enabled .workspace-content{max-width:1060px;margin:0 auto;padding:26px 28px 24px}
-  .workspace-enabled #uploadState:not(:empty){margin:0 0 12px}
-  .workspace-enabled .workspace-empty{max-width:480px;margin:clamp(22px,10vh,105px) auto;line-height:1.5}
-  .workspace-empty h2{font-size:clamp(24px,4vw,34px);letter-spacing:-.03em}
-  .workspace-empty p{margin:8px 0 16px;color:#526274}
-  .workspace-enabled .assistant-dock{display:block;border-top:1px solid var(--border);background:white;position:relative}
-  .workspace-enabled .assistant-dock:not(.assistant-open) .chat-wrap{display:none}
-  .workspace-enabled .chat-wrap{position:absolute;z-index:5;bottom:100%;right:max(16px,calc((100% - 1004px)/2));width:min(660px,calc(100% - 32px));height:min(58dvh,580px);padding:14px;overflow:auto;background:#fff;border:1px solid var(--border);border-radius:12px 12px 0 0;box-shadow:0 -6px 24px #192c411a}
-  .workspace-enabled .chat{min-width:0}
-  .workspace-enabled .input-bar{max-width:1060px;margin:auto;padding:8px 28px 10px}
-  .workspace-enabled .input-inner{max-width:none;box-shadow:none}
-  .workspace-enabled textarea{min-width:0}
-  .assistant-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
-  .assistant-label .btn{border:0;padding:4px 0}
-  @media (max-width:620px){
-    .workspace-enabled > header{padding:8px 12px}
-    .workspace-enabled > header .sp{display:none}
-    .workspace-enabled > header h1{flex-basis:100%}
-    .workspace-enabled .workspace-content{padding:18px 14px}
-    .workspace-enabled .input-bar{padding:6px 14px 8px}
-    .credit-workbench nav{gap:16px}
-    .credit-workbench nav button{font-size:13px}
-    .review-focus,.review-section{padding:14px}
-    .review-fields{grid-template-columns:minmax(0,1fr)}
-    .workspace-enabled .input-inner{gap:6px;padding:6px 8px}
+  .app{height:100dvh;background:#f6f8fb}
+  .app > header{background:#fff;color:var(--text);border-bottom:1px solid var(--border);gap:8px 14px;padding:10px 20px}
+  .app > header h1{white-space:normal}
+  .app > header :is(.badge,.busy){background:#eef3f9;color:#43546a}
+  .app > header .btn-demo{background:#fff;color:#375072;border-color:#c9d6ea}
+  .app > header .btn-demo:hover{background:#f2f6fc}
+  .main{position:relative}
+  aside{display:none}
+  aside.show{display:block;position:absolute;inset:10px 18px auto auto;width:min(490px,calc(100% - 36px));min-width:0;max-height:calc(100% - 20px);z-index:6;border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 32px #192c4126}
+  .aside-head,.chat-book{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .aside-head{margin-bottom:12px}
+  #drop{width:100%;font:inherit;color:inherit}
+  #workspace{flex:1;min-height:0;display:flex;flex-direction:column}
+  .workspace-content{max-width:920px;width:100%;margin:0 auto;padding:0 24px}
+  .workspace-empty{max-width:500px;margin:clamp(24px,14vh,120px) auto;line-height:1.5}
+  .workspace-empty h2{font-size:clamp(25px,4vw,35px);letter-spacing:-.035em}
+  .workspace-empty p{margin:10px 0 20px;color:#526274}
+  #uploadState:not(:empty){margin:12px 0}
+  .book-strip{background:#fff;border-bottom:1px solid var(--border);padding:10px 24px}
+  .chat-book{max-width:920px;margin:auto;line-height:1.4}
+  .chat-book div{min-width:0;overflow-wrap:anywhere}
+  .chat-book small{display:block;color:#526274;margin-top:3px}
+  .chat-book button{flex-shrink:0}
+  .chat-wrap{min-height:0;overflow:auto;padding:22px 24px}
+  .chat{gap:16px;min-width:0}
+  .workbook-intro,.clarification,.scenario-evidence,.credit-document{background:white;border:1px solid var(--border);border-radius:12px;padding:16px 19px;line-height:1.55;overflow-wrap:anywhere}
+  .workbook-intro h2{font-size:23px;letter-spacing:-.025em;margin-bottom:5px}
+  .workbook-intro p{color:#43546a;margin:7px 0}
+  .prompt-examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .prompt-examples button,.choice-list button{text-align:left}
+  .clarification{border-left:3px solid #5285bd}
+  .clarification strong,.credit-document strong{display:block;font-size:15px}
+  .choice-list{display:grid;gap:7px;margin-top:10px}
+  .choice-list button{padding:8px 12px;font-size:13px;line-height:1.4}
+  .choice-list small{display:block;font-weight:400;color:#526274;margin-top:2px}
+  .choice-list button:disabled{opacity:.65;cursor:default}
+  .scenario-evidence summary,.run-details summary{font-size:13px;font-weight:650}
+  .scenario-evidence .table-scroll{overflow:auto;max-width:100%}
+  .scenario-evidence table{min-width:420px}
+  .scenario-evidence h3,.scenario-evidence h4{margin:8px 0}
+  .scenario-evidence :is(p,ul,details){margin:6px 0}
+  .scenario-evidence ul{padding-left:20px}
+  .source-link{padding:0;border:0;background:transparent;color:#0b52a8;text-decoration:underline;cursor:pointer;font:inherit;overflow-wrap:anywhere}
+  .source-content :is(p,pre){margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+  .dialogue-run{background:transparent;box-shadow:none;border:0}
+  .dialogue-run .run-head{background:transparent;border:0;padding:0 1px 6px}
+  .dialogue-run .run-body{padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:9px;min-width:0}
+  .dialogue-run .answer{background:#fff;border-color:var(--border);font-size:14px}
+  .dialogue-run .answer :is(table,pre){display:block;overflow:auto}
+  .dialogue-run .run-details{order:10}
+  .input-bar{background:white;border-top:1px solid var(--border);padding:12px 24px}
+  .input-inner{box-shadow:none}
+  .input-inner textarea{min-width:0}
+  @media(max-width:620px){
+    .app > header{padding:8px 12px}
+    .app > header .sp{display:none}
+    .app > header h1{flex-basis:100%}
+    .book-strip,.workspace-content,.chat-wrap,.input-bar{padding-inline:12px}
+    .workbook-intro,.clarification,.scenario-evidence,.credit-document{padding:12px}
+    .chat-wrap{padding-block:14px}
+    .chat-book{align-items:flex-start}
   }
 </style>
 </head>
@@ -283,7 +251,7 @@
     <h1>Копилот ДККК · агент CashFlow</h1>
     <span class="badge" id="eng">движок: —</span>
     <span class="sp"></span>
-    <button class="btn-demo" id="bookMenu" aria-controls="aside" aria-expanded="false" hidden>Книга и инструменты</button>
+    <button class="btn-demo" id="bookMenu" aria-controls="aside" aria-expanded="false">Книга и инструменты</button>
     <details class="agent-settings"><summary>Настройки агента</summary><div class="settings-body">
       <label>Модель LLM <select id="provider"></select></label>
       <input type="text" id="model" aria-label="Имя модели" placeholder="имя модели">
@@ -296,7 +264,7 @@
   </header>
   <div class="main">
     <aside id="aside">
-      <div class="aside-head" id="asideHead" hidden><b>Книга и инструменты</b><button class="btn" id="closeBookMenu" type="button">Закрыть</button></div>
+      <div class="aside-head" id="asideHead"><b>Книга и инструменты</b><button class="btn" id="closeBookMenu" type="button">Закрыть</button></div>
       <button class="drop" id="drop" type="button"><b>Загрузить модель Excel</b><small>Перетащите файл сюда или выберите его на компьютере</small></button>
       <input type="file" id="file" accept=".xlsx,.xlsm" hidden>
       <div style="display:flex;gap:6px;margin-top:8px"><input type="text" id="lpath" placeholder="или путь: ~/Documents/модель.xlsx" style="flex:1;border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:12px">
@@ -310,31 +278,29 @@
         <button class="btn accent" id="btnKpki" onclick="openKpki()" disabled>📑 Заключение для КПКИ (Word)</button>
       </div></details>
       <details class="advanced-tools"><summary>Справочные данные книги</summary><div id="card"></div></details>
+      <div data-passport></div>
     </aside>
     <div class="chatcol">
-      <main id="workspace" aria-label="Работа с моделью" hidden>
+      <main id="workspace" aria-label="Диалог по книге">
+        <div class="book-strip" id="bookStrip" hidden>
+          <div class="chat-book"><div><b id="bookName"></b><small id="bookStatus"></small></div>
+            <button type="button" class="btn" id="openPassport">Справочник</button></div>
+        </div>
         <div class="workspace-content">
           <div class="workspace-empty" id="workspaceEmpty">
             <h2>Откройте финансовую модель</h2>
-            <p>Копилот покажет, какие допущения и показатели нашёл и с чего начать проверку.</p>
+            <p>Спросите, как устроена книга, что влияет на прогноз или что изменится при стрессе.</p>
             <button type="button" class="btn" id="chooseBook">Выбрать книгу Excel</button>
             <button type="button" class="btn" id="choosePath">Открыть по пути</button>
           </div>
           <div id="uploadState" role="status"></div>
-          <div id="workbench"></div>
         </div>
+        <div class="chat-wrap" id="wrap" hidden><div class="chat" id="chat" role="log" aria-label="Диалог"></div></div>
       </main>
-      <div class="assistant-dock" id="assistantDock">
-        <div class="chat-wrap" id="wrap" role="region" aria-label="Диалог с агентом"><div class="chat" id="chat">
-          <div class="sys" id="startHint">Загрузите книгу Excel. Копилот покажет, что найдено в прогнозе и что стоит проверить первым.</div>
-        </div></div>
-        <div class="input-bar">
-          <div class="assistant-label" id="assistantLabel" hidden><label for="q"><b>Спросить агента</b></label>
-            <button type="button" class="btn" id="assistantToggle" aria-controls="wrap" aria-expanded="false">Открыть диалог</button></div>
-          <div class="input-inner">
-            <textarea id="q" rows="1" aria-label="Вопрос агенту" placeholder="Спросите о модели или опишите сценарий своими словами"></textarea>
-            <button class="send" id="send" disabled>Отправить</button>
-          </div>
+      <div class="input-bar" id="composer" hidden>
+        <div class="input-inner">
+          <textarea id="q" rows="1" aria-label="Вопрос по книге" placeholder="Спросите о книге или опишите сценарий"></textarea>
+          <button class="send" id="send" disabled>Отправить</button>
         </div>
       </div>
     </div>
@@ -348,11 +314,10 @@
   <div class="log-list" id="logList"></div>
 </div>
 
-<script src="/credit-review.js"></script>
+<script src="/workbook-chat.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const chat = $('#chat'), wrap = $('#wrap');
-const workspaceEnabled = typeof showCreditReview === 'function';
 let SID = null, running = false, uploading = false, DEFAULTS = null, workbookView = 0;
 function saveBlob(b, name){ const u=URL.createObjectURL(b); const x=document.createElement('a'); x.href=u; x.download=name; x.click(); setTimeout(()=>URL.revokeObjectURL(u),3000); }
 const COLORS = ['#1c2733','#1665d8','#e8940a','#d4382f','#7b5cd6','#1fa356','#0aa2b5','#b0518f'];
@@ -361,48 +326,24 @@ const fmt = v => v==null ? '—' : (typeof v==='number' ? (Math.abs(v)>=1000 ? v
 function el(html){ const d=document.createElement('div'); d.innerHTML=html.trim(); return d.firstElementChild; }
 function add(node, parent=chat){
   parent.appendChild(node);
-  if(chat.contains(node)){
-    if(parent===chat) showAssistant(true);
-    wrap.scrollTop=wrap.scrollHeight;
-  }
+  if(chat.contains(node)) scroll();
   return node;
 }
 const scroll = () => { wrap.scrollTop = wrap.scrollHeight; };
-
-function showAssistant(open){
-  if(!workspaceEnabled) return;
-  $('#assistantDock').classList.toggle('assistant-open', open);
-  $('#assistantToggle').setAttribute('aria-expanded', String(open));
-  $('#assistantToggle').textContent=open?'Свернуть диалог':'Открыть диалог';
-  if(open){ showBookMenu(false); scroll(); }
-}
 
 function showBookMenu(open){
   $('#aside').classList.toggle('show', open);
   $('#bookMenu').setAttribute('aria-expanded', String(open));
 }
 
-if(workspaceEnabled){
-  $('.app').classList.add('workspace-enabled');
-  $('#workspace').hidden=false;
-  $('#assistantDock').hidden=true;
-  $('#bookMenu').hidden=false;
-  $('#asideHead').hidden=false;
-  $('#assistantLabel').hidden=false;
-  $('#chooseBook').onclick=()=>$('#file').click();
-  $('#choosePath').onclick=()=>{ showBookMenu(true); $('#lpath').focus(); };
-  $('#bookMenu').onclick=()=>showBookMenu(!$('#aside').classList.contains('show'));
-  $('#closeBookMenu').onclick=()=>{ showBookMenu(false); $('#bookMenu').focus(); };
-  $('#assistantToggle').onclick=()=>showAssistant(!$('#assistantDock').classList.contains('assistant-open'));
-  document.addEventListener('keydown', event=>{
-    if(event.key!=='Escape' || $('.modal-bg')) return;
-    if($('#aside').classList.contains('show')) $('#closeBookMenu').click();
-    else if($('#assistantDock').classList.contains('assistant-open')){
-      showAssistant(false);
-      $('#assistantToggle').focus();
-    }
-  });
-}
+$('#chooseBook').onclick=()=>$('#file').click();
+$('#choosePath').onclick=()=>{ showBookMenu(true); $('#lpath').focus(); };
+$('#bookMenu').onclick=()=>showBookMenu(!$('#aside').classList.contains('show'));
+$('#closeBookMenu').onclick=()=>{ showBookMenu(false); $('#bookMenu').focus(); };
+$('#openPassport').onclick=()=>openModelExplorer();
+document.addEventListener('keydown', event=>{
+  if(event.key==='Escape' && !$('.modal-bg') && $('#aside').classList.contains('show')) $('#closeBookMenu').click();
+});
 
 /* ── мини-markdown ── */
 function md(src){
@@ -442,7 +383,7 @@ async function loadConfig(){
   const saved = localStorageGet('provider');
   sel.value = saved || c.default_provider;
   const syncModel = () => { $('#model').placeholder = sel.selectedOptions[0]?.dataset.model || ''; };
-  sel.onchange = () => { syncModel(); localStorageSet('provider', sel.value); if(SID && !SEM_LLM && sel.value!=='mock') runSemantics(false); }; syncModel();
+  sel.onchange = () => { syncModel(); localStorageSet('provider', sel.value); }; syncModel();
 }
 function localStorageGet(k){ try{ return localStorage.getItem('cf_'+k); }catch(e){ return null; } }
 function localStorageSet(k,v){ try{ localStorage.setItem('cf_'+k,v); }catch(e){} }
@@ -459,30 +400,26 @@ async function afterUpload(r, box){
     const d = await r.json();
     if(!r.ok) throw new Error(d.detail || r.statusText);
     SID = d.session_id; workbookView++; box.remove();
-    if(workspaceEnabled){
-      $('#workspaceEmpty').hidden=true;
-      $('#assistantDock').hidden=false;
-      chat.replaceChildren();
-      showAssistant(false);
-      showBookMenu(false);
-    }
-    $('#startHint')?.remove();
-    for(const panel of document.querySelectorAll('.scenario-builder,.model-explorer,.model-intro')) panel.remove();
-    $('#eng').textContent = 'движок: ' + (d.engine || 'нет — только чтение');
+    $('#workspaceEmpty').hidden=true;
+    $('#wrap').hidden=false;
+    $('#composer').hidden=false;
+    chat.replaceChildren();
+    $('[data-passport]').replaceChildren();
+    showBookMenu(false);
+    resetWorkbookDialogue();
+    $('#eng').textContent = d.engine === 'excel' ? 'Microsoft Excel' : (d.engine || 'Чтение файла');
     renderCard(d);
-    showModelIntro(d);
-    chipsRender();
+    showWorkbookIntro(d);
     $('#send').disabled = false;
     ['#btnMap','#btnAudit','#btnParams','#btnDeps','#btnExpert','#btnKpki'].forEach(b=>$(b).disabled=false);
     DEFAULTS = null;
     renderSem(d.semantics, 'rules');
-    runSemantics(false);
 }
 async function loadWorkbook(name, request){
   if(running || uploading) return;
   uploading=true;
-  const parent=workspaceEnabled?$('#uploadState'):chat;
-  if(workspaceEnabled){ parent.replaceChildren(); showBookMenu(false); }
+  const parent=$('#uploadState');
+  parent.replaceChildren(); showBookMenu(false);
   const box=add(el(`<div class="sys"><span class="spinner" style="display:inline-block;vertical-align:-2px;margin-right:6px"></span>Загружаю «${esc(name)}» и читаю связи между листами…</div>`), parent);
   try{
     await afterUpload(await request(), box);
@@ -527,11 +464,9 @@ async function runSemantics(force){
 }
 const FCOL={price_sales:'#1665d8',revenue:'#3b82f6',volume:'#0aa2b5',tariff:'#5b8def',price_inputs:'#b0518f',fx:'#e8940a',rate:'#d4382f',
   inflation:'#9a7b2f',opex:'#7b5cd6',capex:'#6b4fc9',tax:'#77828f',wc:'#4d8f6a',debt:'#1c2733',scenario:'#9aa4b0',other:'#c3cad3'};
-let SEM_LLM=false;
 function renderSem(su, state){
   const box=$('#semBox'); if(!box||!su) return;
-  SEM_LLM = !!su.llm;
-  const st = state==='rules' ? 'по правилам; LLM-разбор запускается…' : state==='offline' ? 'по правилам (офлайн-режим без LLM — выберите OpenAI/GigaChat и нажмите ↻)' :
+  const st = state==='offline' ? 'По структуре и формулам. Для углублённого разбора выберите провайдера в настройках.' :
     (su.llm ? `описания от ${esc(su.llm.model)}: ${su.llm.rows} строк${su.cached?' (из кэша)':''}` : 'по правилам');
   box.innerHTML=`<div class="kv"><b>Отрасль:</b> ${esc(su.industry_name)} · ${su.rows} строк в паспорте<br><span id="semStatus" style="color:var(--muted);font-size:11.5px">${st}</span>
     <a href="#" id="semRe" title="Перезапустить разбор" style="font-size:11.5px;margin-left:4px">↻</a></div>
@@ -574,8 +509,7 @@ async function workbookRequest(url, payload){
 
 async function openBindingReview(){
   if(!SID || running) return;
-  $('.credit-workbench')?.showStage('overview');
-  showBookMenu(false);
+  showBookMenu(true);
   const sid=SID;
   const parent=$('[data-passport]')||chat;
   parent.querySelector('.binding-review')?.remove();
@@ -781,40 +715,9 @@ function scenarioOutcome(data){
     <details><summary>Фактически применённые изменения</summary><ul>${applied}</ul></details></div>`;
 }
 
-function showModelIntro(d){
-  if(typeof showCreditReview==='function') return showCreditReview(d);
-  const m=d.manifest;
-  const suggestions=m.suggested_parameters||[];
-  const box=add(el(`<section class="chart model-intro">
-    <header><h3>${esc(d.card.file)}</h3>
-      <p class="kv">${esc(d.semantics?.industry_name||'Отрасль не определена')} ·
-        ${d.card.sheets_total} листов · прогноз по умолчанию с ${esc(d.card.forecast_start??'—')}</p></header>
-    <p class="kv">В паспорте ${m.counts.metrics} показателей и ${m.counts.parameters} параметров.
-      ${m.counts.limitations?'Ограничений карты: '+m.counts.limitations+'.':''}
-      ${d.engine?'':('Пересчёт недоступен. '+esc(d.engine_error||''))}</p>
-    <div class="scenario-actions">
-      <button type="button" class="btn" data-model>Открыть обзор модели</button>
-      <button type="button" class="btn" data-edit>Проверить привязки</button>
-      <button type="button" class="btn" data-stress>Открыть совместный стресс</button>
-    </div>
-    ${suggestions.length?'<p class="kv">Параметры со связями по карте формул</p><div class="scenario-actions" data-suggestions></div>':''}
-    </section>`));
-  box.querySelector('[data-model]').onclick=openModelExplorer;
-  box.querySelector('[data-edit]').onclick=openBindingReview;
-  box.querySelector('[data-stress]').onclick=()=>openScenarioBuilder();
-  const suggested=box.querySelector('[data-suggestions]');
-  for(const item of suggestions){
-    const button=el('<button type="button" class="btn"></button>');
-    button.textContent='Посмотреть «'+item.name+'» · '+item.ref;
-    button.onclick=()=>openModelExplorer(item.id);
-    suggested.append(button);
-  }
-}
-
 async function openModelExplorer(parameterId){
   if(!SID || running) return;
-  $('.credit-workbench')?.showStage('overview');
-  showBookMenu(false);
+  showBookMenu(true);
   const requested=typeof parameterId==='string' ? parameterId : '';
   const existing=$('.model-explorer');
   if(existing){
@@ -1015,8 +918,6 @@ async function openModelExplorer(parameterId){
 async function openScenarioBuilder(seed={}){
   if(!SID || running) return;
   const sid=SID, view=workbookView;
-  const review=$('.credit-workbench');
-  review?.showStage('scenarios');
   showBookMenu(false);
   const existing=$('.scenario-builder');
   if(existing){
@@ -1037,8 +938,7 @@ async function openScenarioBuilder(seed={}){
       <button type="button" class="btn" data-run disabled>Пересчитать в Excel</button>
     </div>
     <p class="kv" role="status">Загружаю показатели паспорта…</p>
-    <div data-plan></div><div data-result></div></form>`), review?.querySelector('[data-scenario-container]') || chat);
-  if(review) review.querySelector('[data-scenario-start]').hidden=true;
+    <div data-plan></div><div data-result></div></form>`));
   const find=s=>form.querySelector(s);
   const outputs=find('[data-outputs]'), inputs=find('[data-inputs]');
   const status=find('[role=status]'), preview=find('[data-plan]'), result=find('[data-result]');
@@ -1242,7 +1142,6 @@ async function openScenarioBuilder(seed={}){
       if(!current()) return;
       result.innerHTML=scenarioOutcome(data);
       status.textContent='Пересчёт завершён.';
-      review?.scenarioComplete(data.plan_id);
       result.scrollIntoView({block:'nearest'});
     }catch(e){ if(current()){ status.textContent=e.message; preview.replaceChildren(); } }
     finally{
@@ -1312,31 +1211,13 @@ function renderCard(d){
   $('#scenarioBuilder').onclick=()=>openScenarioBuilder();
 }
 
-const EXAMPLES = [
-  'Оцени устойчивость заёмщика: ковенанты, ключевые драйверы, стресс-пакет банка и запас прочности',
-  'Посчитай метрики кредитора: CFADS, DSCR, LLCR и сколько долга модель выдержит при DSCR ≥ 1,3',
-  'Построй карту безопасной зоны цена × курс для ковенанта Net Debt / EBITDA ≤ 3,5',
-  'Обратный стресс: при каком совместном падении цен и курса нарушится ковенант и насколько это вероятно?',
-  'Что будет, если запуск ключевого проекта задержится на год, а CAPEX вырастет на 20%?',
-  'Сделай предпроверку модели и объясни 3 самых важных замечания',
-  'От чего на самом деле зависит устойчивость заёмщика? Разложи по экономическим факторам',
-]
-let chipsNode=null;
-function chipsRender(){
-  if(chipsNode) chipsNode.remove();
-  if(workspaceEnabled) return;
-  chipsNode = add(el(`<div class="chips">${EXAMPLES.map(e=>`<div class="chip">${esc(e)}</div>`).join('')}</div>`));
-  chipsNode.querySelectorAll('.chip').forEach((c,i)=>c.onclick=()=>{ $('#q').value=EXAMPLES[i]; send(); });
-}
-
 /* ── диалог ── */
 const q=$('#q');
 q.addEventListener('input',()=>{ q.style.height='auto'; q.style.height=Math.min(q.scrollHeight,160)+'px'; });
 q.addEventListener('keydown',e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); send(); } });
-$('#send').onclick = send;
+$('#send').onclick = () => send();
 
 function newRun(title, meta=''){
-  if(chipsNode){ chipsNode.remove(); chipsNode=null; }
   const run = add(el(`<div class="run"><div class="run-head"><span class="spinner"></span><span class="state">${esc(title)}</span><span class="meta">${esc(meta)}</span></div><div class="run-body"></div></div>`));
   return {run, body:run.querySelector('.run-body'), meta:run.querySelector('.meta'), head:run.querySelector('.run-head'), tools:{}, plan:null, n:0, t0:Date.now(), prog:null};
 }
@@ -1357,33 +1238,52 @@ async function streamInto(url, payload, ctx){
       }
     }
   }catch(e){ ctx.failed=true; add(el(`<div class="err-box">${esc(e.message)}</div>`), ctx.body); }
+  for(const card of ctx.cards || []) add(card,ctx.body);
   const secs=((Date.now()-ctx.t0)/1000).toFixed(1);
-  ctx.head.innerHTML=`<span>${ctx.failed?'Требует внимания':'Готово'}</span><span class="meta">${ctx.n} вызовов инструментов · ${secs} с</span>`;
+  ctx.head.innerHTML=`<span>${ctx.failed?'Требует внимания':ctx.waiting?'Жду уточнения':'Готово'}</span>${ctx.compact?'':`<span class="meta">${ctx.n} вызовов инструментов · ${secs} с</span>`}`;
 }
 const llm = () => ({provider:$('#provider').value, model:$('#model').value.trim()||null});
 
 async function send(){
-  const text=q.value.trim();
+  return submitWorkbookMessage(q.value.trim());
+}
+
+async function submitWorkbookMessage(text, selection={}){
   if(!text || running || uploading || !SID) return;
   running=true; $('#send').disabled=true; q.value=''; q.style.height='auto';
+  finishClarification();
+  $('.prompt-examples')?.remove();
   add(el(`<div class="msg-user">${esc(text)}</div>`));
-  const ctx = newRun('Агент работает');
+  const ctx = newRun('Изучаю задачу');
   ctx.compact = true;
-  await streamInto('/api/chat', {session_id:SID, message:text, plan_mode:$('#plan').checked, ...llm()}, ctx);
-  running=false; $('#send').disabled=false; chipsRender();
+  ctx.run.classList.add('dialogue-run');
+  await streamInto('/api/chat', {session_id:SID, message:text, structured:true,
+    plan_mode:$('#plan').checked, ...llm(), ...selection}, ctx);
+  running=false; $('#send').disabled=false;
 }
 
 function handle(ev, d, ctx){
-  const primary = ['status','plan','progress','tool_end','semantics','manifest','card','answer','error'];
+  const primary = ['status','progress','tool_end','semantics','manifest','card','answer','error',
+    'clarification','verified_scenario','credit_document'];
   if(ctx.compact && !primary.includes(ev) && !ctx.details){
     ctx.details=add(el('<details class="run-details"><summary>Ход работы и расчёты</summary><div></div></details>'),ctx.body);
   }
   const body=ctx.compact && ctx.details && !primary.includes(ev) ? ctx.details.lastElementChild : ctx.body;
-  if(ev==='status'){ ctx.meta.textContent=d.text; }
-  else if(ev==='plan'){ renderPlan(d, ctx); }
-  else if(ev==='think'){ add(el(`<div class="think">✦ ${esc(d.text)}</div>`), body); }
+  if(ev==='status'){ if(!ctx.compact) ctx.meta.textContent=d.text; }
+  else if(ev==='clarification'){ showClarification(d, ctx); }
+  else if(ev==='verified_scenario'){ showVerifiedScenario(d, ctx); }
+  else if(ev==='credit_document'){ showCreditDocument(d, ctx); }
+  else if(ev==='plan'){ renderPlan(d, ctx, body); }
+  else if(ev==='think'){ if(!ctx.compact) add(el(`<div class="think">✦ ${esc(d.text)}</div>`), body); }
   else if(ev==='tool_start'){
     ctx.n++;
+    if(ctx.compact){
+      const names={prepare_excel_scenario:'Проверяю входы и базу', execute_excel_scenario:'Пересчитываю в Excel',
+        reconcile_credit_metric:'Сверяю значения в Excel', get_credit_review:'Проверяю модель',
+        draft_credit_conclusion:'Готовлю заключение'};
+      const status=names[d.name];
+      if(status) ctx.head.querySelector('.state').textContent=status;
+    }
     const card=add(el(`<div class="tool"><div class="tool-head">⚙ <span class="tname">${esc(d.name)}</span><span class="st"><span class="spinner"></span>выполняется…</span></div>
       <details><summary>аргументы</summary><pre>${esc(JSON.stringify(d.args,null,2))}</pre></details></div>`), body);
     ctx.tools[d.id]=card; ctx.prog=null;
@@ -1394,9 +1294,6 @@ function handle(ev, d, ctx){
   }
   else if(ev==='tool_end'){
     const card=ctx.tools[d.id]; if(!card) return;
-    if(d.ok && d.name==='execute_excel_scenario' && d.result?.rollback_verified){
-      $('.credit-workbench')?.scenarioComplete(d.result.plan_id);
-    }
     if(ctx.prog){ ctx.prog.remove(); ctx.prog=null; }
     card.querySelector('.st').innerHTML = d.ok ? `<span style="color:var(--green)">✓</span> ${d.seconds} с` : `<span style="color:var(--red)">✗ ошибка</span>`;
     if(!d.ok) card.classList.add('err');
@@ -1429,6 +1326,11 @@ function handle(ev, d, ctx){
   else if(ev==='params'){ renderParams(d, body); }
   else if(ev==='answer'){
     if(d.complete===false) ctx.failed=true;
+    if(ctx.compact){
+      const answer=add(el(`<div class="answer">${md(d.text)}</div>`), body);
+      linkWorkbookSources(answer,SID);
+      return;
+    }
     const a=add(el(`<div class="answer">${md(d.text)}<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><a class="btn" data-k="docx" href="#">⬇ Word (.docx)</a><a class="btn" data-k="md" href="#">⬇ Markdown (.md)</a></div></div>`), body);
     const fname = d.report ? 'Заключение_КПКИ' : 'Копилот_ответ';
     a.querySelector('[data-k=md]').onclick=e=>{ e.preventDefault(); saveBlob(new Blob([d.text],{type:'text/markdown'}), fname+'.md'); };
@@ -1439,10 +1341,10 @@ function handle(ev, d, ctx){
   else if(ev==='error'){ ctx.failed=true; add(el(`<div class="err-box">⚠ ${esc(d.text)}</div>`), body); }
 }
 
-function renderPlan(p, ctx){
+function renderPlan(p, ctx, body){
   const html=`<div class="plan"><div class="plan-title">📋 План: ${esc(p.goal||'')}</div>${p.steps.map(s=>`<div class="ps ${s.status}"><span class="dot"></span><span>${esc(s.title)}${s.note?`<span class="note">${esc(s.note)}</span>`:''}</span></div>`).join('')}</div>`;
   if(ctx.plan){ const n=el(html); ctx.plan.replaceWith(n); ctx.plan=n; }
-  else { ctx.plan=add(el(html), ctx.body); }
+  else { ctx.plan=add(el(html), body); }
 }
 
 function summarize(name, r, ok){
@@ -1515,7 +1417,7 @@ async function direct(kind, force=false){
   const title={map:'Карта модели', audit:'Предпроверка модели', deps:'От чего зависят ключевые метрики', params:'Реестр параметров модели'}[kind];
   const ctx=newRun(title, kind==='deps'?'пересчёт по факторам · разбор — выбранной LLM':'без LLM · по формулам файла');
   await streamInto('/api/direct', {session_id:SID, kind, force, ...llm()}, ctx);
-  running=false; $('#send').disabled=false; chipsRender();
+  running=false; $('#send').disabled=false;
 }
 const ROLE_COL={inputs:'#1553b0',report:'#137a3e',outputs:'#137a3e',contents:'#9aa4b0'};
 function renderMap(d, body){
@@ -1734,7 +1636,7 @@ async function runKpki(rules, mc, maxc){
   add(el(`<div class="msg-user">📑 Заключение для КПКИ: ${esc(rules.map(r=>r.name+' '+r.op+' '+r.threshold).join('; '))}</div>`));
   const ctx=newRun('Заключение для КПКИ', 'фиксированный сценарий');
   await streamInto('/api/kpki', {session_id:SID, rules, mc_runs:mc, max_candidates:maxc, ...llm()}, ctx);
-  running=false; $('#send').disabled=false; chipsRender();
+  running=false; $('#send').disabled=false;
 }
 
 const NEWS_SAMPLES=['ОПЕК+ договорилась о дополнительном сокращении добычи на 1 млн барр./сут. до конца 2027 года',
@@ -1765,117 +1667,14 @@ async function runExpert(news, industry, fields, rules){
   add(el(`<div class="msg-user">🧑‍🏭 Отраслевой эксперт: «${esc(news)}» · полей: ${fields.length}</div>`));
   const ctx=newRun('Отраслевой эксперт', 'оценка допущений + стресс-тест');
   await streamInto('/api/expert', {session_id:SID, news, industry, fields, rules, metrics:rules.map(r=>({sheet:r.sheet,row:r.row,name:r.name})), ...llm()}, ctx);
-  running=false; $('#send').disabled=false; chipsRender();
+  running=false; $('#send').disabled=false;
 }
 
-/* ── демо-прогон на синтетических данных (для тура, без модели и LLM) ── */
-async function demoRun(){
-  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-  add(el(`<div class="msg-user">Оцени устойчивость заёмщика к падению цен и укреплению рубля <span class="demo-tag">ДЕМО</span></div>`));
-  const ctx=newRun('Агент работает', 'пример на демо-данных'); ctx.head.querySelector('.state').insertAdjacentHTML('afterend','<span class="demo-tag">демо-данные</span>');
-  const plan={goal:'Устойчивость к ценам и курсу',steps:[{title:'Найти ковенанты и драйверы',status:'in_progress',note:''},{title:'Стресс-пакет банка',status:'pending',note:''},{title:'Карта безопасной зоны цена × курс',status:'pending',note:''},{title:'Вывод',status:'pending',note:''}]};
-  handle('plan',plan,ctx); await sleep(700);
-  handle('think',{text:'Ищу строки ND/EBITDA и цену нефти по всей модели, затем проверю, что шок дойдёт до метрики.'},ctx);
-  handle('tool_start',{id:'d1',name:'search_rows',args:{query:'Urals'}},ctx); await sleep(600);
-  handle('tool_end',{id:'d1',name:'search_rows',ok:true,seconds:0.1,result:{found:3,rows:[{sheet:'Dashboard',row:248,label:'Цена Urals, $/барр.',unit:'$/bbl',kind:'input',values:{'2026':62,'2027':64,'2028':65}}]}},ctx);
-  plan.steps[0].status='done'; plan.steps[0].note='ND/EBITDA — Dashboard!33; драйверы: Urals, курс'; plan.steps[1].status='in_progress'; handle('plan',plan,ctx); await sleep(600);
-  handle('tool_start',{id:'d2',name:'stress_pack',args:{}},ctx); await sleep(900);
-  const cells=(v,p,ok,dp)=>({value:v,period:p,ok,delta_pct:dp});
-  handle('matrix',{columns:[{metric:'ND/EBITDA',rule:'<= 3',aggregate:'max'},{metric:'DSCR',rule:'>= 1.2',aggregate:'min'}],rows:[
-    {scenario:'База',kind:'base',shocks:[],cells:[cells(2.82,'2026',true),cells(1.60,'2026',true)]},
-    {scenario:'Urals · умеренный',kind:'single',shocks:['Urals −10%'],cells:[cells(3.06,'2026',false,8.3),cells(1.29,'2026',true,-19)]},
-    {scenario:'Курс · умеренный',kind:'single',shocks:['Курс −10%'],cells:[cells(2.97,'2026',true,5.2),cells(1.41,'2026',true,-12)]},
-    {scenario:'Комбинированный · умеренный',kind:'combined',shocks:['Urals −10%','Курс −10%'],cells:[cells(3.36,'2026',false,19),cells(0.83,'2026',false,-48)]}]},ctx);
-  handle('tool_end',{id:'d2',name:'stress_pack',ok:true,seconds:3.9,result:{rows:[1,2,3,4],breach_scenarios:['a','b']}},ctx);
-  plan.steps[1].status='done'; plan.steps[2].status='in_progress'; handle('plan',plan,ctx); await sleep(600);
-  handle('tool_start',{id:'d3',name:'safe_zone',args:{}},ctx); await sleep(900);
-  const xs=[-30,-20,-10,0,10], ys=[-30,-20,-10,0,10];
-  const grid=ys.map(y=>xs.map(x=>{ const v=+(2.82*(1-0.0085*x)*(1-0.0055*y)).toFixed(2); return {value:v,ok:v<=3}; }));
-  handle('safezone',{rule:'ND/EBITDA <= 3',aggregate:'max',base:2.82,op:'<=',threshold:3,x:{name:'Urals, %',values:xs},y:{name:'Курс USD/RUB, %',values:ys},grid,safe_share:grid.flat().filter(c=>c.ok).length/25},ctx);
-  handle('tool_end',{id:'d3',name:'safe_zone',ok:true,seconds:6.3,result:{grid,safe_share:0.36}},ctx);
-  plan.steps[2].status='done'; plan.steps[3].status='done'; handle('plan',plan,ctx); await sleep(400);
-  handle('answer',{text:'**Вывод (демо):** заёмщик чувствителен к цене Urals: умеренный шок −10% уже нарушает ковенант ND/EBITDA ≤ 3 в 2026 году; совместное снижение Urals и курса на 10% даёт DSCR 0,83.\n\n| Сценарий | ND/EBITDA | DSCR |\n|---|---|---|\n| База | 2,82 | 1,60 |\n| Комбинированный | 3,36 | 0,83 |\n\n_Это пример на демо-данных — загрузите модель, чтобы агент посчитал по ней._'},ctx);
-  ctx.head.innerHTML='<span style="color:var(--green)">✓</span><span>Готово</span><span class="demo-tag">демо-данные</span>';
-}
-
-/* ── демо-тур (CJM кредитного аналитика) ── */
-const CJM=[['📂','Загрузка','копия модели, индекс, граф'],['🧭','Экспресс-анализ','карточка и карта модели'],['🔍','Предпроверка','ошибки, хардкоды, разные DSCR'],
-  ['💬','Исследование','любой вопрос — агент планирует шаги'],['⚡','Стресс и эксперт','пакет банка, карта зоны, новость'],['📑','Заключение КПКИ','фиксированный сценарий'],['⬇','Выгрузка','Word, Excel, Markdown']];
-const TOUR=[
-  {sel:'#provider', stage:'Настройка', title:'Выберите «мозг» агента', html:'<p>OpenAI — для обезличенных моделей, <b>GigaChat</b> — для работы во внутреннем контуре с реальными данными клиента. Офлайн-сценарий — проверка без LLM.</p>'},
-  {sel:'#planLbl', stage:'Настройка', title:'Harness с планированием', html:'<p>Агент сначала строит план из 3–7 шагов, затем сам выбирает инструменты (их 27) и отмечает шаги. Выключите для коротких вопросов.</p>'},
-  {sel:'#drop', stage:'1 · Загрузка', title:'Загрузите модель Excel', html:'<p>Работаем с копией — исходный файл не меняется. За секунды строится индекс листов, шапки периодов (годы, кварталы, месяцы) и граф зависимостей всех формул.</p>'},
-  {sel:'#eng', stage:'1 · Загрузка', title:'Живой пересчёт в Excel', html:'<p>Стрессы считаются настоящим Excel (xlwings) с итерациями до сходимости циклических ссылок. После каждого сценария модель восстанавливается.</p>'},
-  {sel:'#semBox', stage:'2 · Экспресс-анализ', title:'Смысл модели', html:'<p>Каждая строка, влияющая на метрики, получает понятное название, описание и <b>экономический фактор</b>: цены, объёмы, курс, ставки, OPEX, CAPEX, налоги, долг + отраслевые подфакторы. Агент отвечает языком факторов, а не ячеек. Нажмите на фактор, чтобы увидеть его строки.</p>'},
-  {sel:'#btnMap', stage:'2 · Экспресс-анализ', title:'Карта модели', html:'<p>Слои листов от источников к итогам, потоки ссылок и <b>доля драйверов вне Inputs</b> — сразу видно, где «спрятаны» допущения. Без LLM, мгновенно.</p>'},
-  {sel:'#btnAudit', stage:'3 · Предпроверка', title:'Предпроверка модели', html:'<p>#REF!, числа вместо формул в прогнозе, формулы, выбивающиеся из ряда, внешние ссылки, <b>одна метрика с разными значениями на разных листах</b>, MIN по факту+прогнозу — с адресами ячеек.</p>'},
-  {sel:'#q', stage:'4 · Исследование', title:'Спросите что угодно', html:'<p>Агент сам найдёт листы и строки, проверит связь драйвера с метрикой и выберет инструменты. Сложные запросы раскладываются на цепочку:</p><ul><li>«оцени устойчивость» → ковенанты → драйверы → стресс-пакет → запас прочности</li><li>«сколько долга выдержит» → CFADS/DSCR/LLCR → долговая ёмкость</li><li>«задержка запуска на год» → сдвиг ряда во времени</li></ul>'},
-  {sel:'#wrap', stage:'4 · Исследование', title:'Как выглядит ответ', html:'<p>План с отметками, карточки инструментов, графики и таблицы — всё проверяемо, с адресами ячеек. Сейчас покажу пример на демо-данных.</p>', action:'demo'},
-  {sel:'#btnExpert', stage:'5 · Стресс и эксперт', title:'Отраслевой эксперт', html:'<p>Вставьте новость («ОПЕК+ сокращает добычу», «ЦБ поднял ставку»), выберите поля модели — эксперт-LLM оценит новые значения с обоснованием и <b>сразу прогонит стресс</b> с проверкой ковенантов.</p>'},
-  {sel:'#btnKpki', stage:'6 · Заключение КПКИ', title:'Заключение одной кнопкой', html:'<p>Фиксированный, воспроизводимый сценарий: предпроверка → ковенанты → драйверы → стресс-пакет → запас прочности → обратный стресс → Монте-Карло. LLM пишет резюме и рекомендации, таблицы — из расчётов. Выгрузка в <b>Word</b>.</p>'},
-  {sel:'#aside', stage:'7 · Выгрузка', title:'Всё сохраняется', html:'<p>Каждый ответ — в Word или Markdown, стресс-прогоны — в Excel. Карточка модели слева остаётся под рукой весь диалог.</p>'},
-];
-let tourI=-1, tourEls=null;
 function tourStart(){
-  if(typeof showCreditReview==='function'){
-    const guide=modal('Как работать с моделью', '<ol style="padding-left:20px"><li>Загрузите Excel и посмотрите, что найдено в прогнозе.</li><li>В проверке подтвердите существенные допущения и условия ковенанта.</li><li>Проверьте план сценария и запустите Excel.</li><li>Откройте вывод и сохраните черновик.</li></ol><p>Вопрос о модели можно задать на любом шаге.</p>', 'Понятно', ()=>{});
-    guide.querySelector('[data-k=cancel]').hidden=true;
-    return;
-  }
-  const m=el(`<div class="modal-bg" style="z-index:1003"><div class="modal" style="max-width:900px"><div class="modal-h"><h2>Копилот ДККК · путь кредитного аналитика</h2><button class="x">×</button></div>
-    <div class="modal-b"><div style="font-size:13px;color:#4d5866;line-height:1.6">От загрузки модели клиента до заключения для КПКИ — за минуты, с адресами ячеек и пересчётом в Excel. Нажмите на этап или пройдите тур.</div>
-    <div class="cjm">${CJM.map((c,i)=>`<div class="st" data-i="${i}"><div class="ic">${c[0]}</div><b>${c[1]}</b><span>${c[2]}</span></div>`).join('')}</div></div>
-    <div class="modal-f"><button class="btn" data-k="demo">Показать пример ответа</button><button class="primary" data-k="go">Начать тур →</button></div></div></div>`);
-  document.body.appendChild(m);
-  const close=()=>m.remove();
-  m.querySelector('.x').onclick=close; m.onclick=e=>{ if(e.target===m) close(); };
-  m.querySelector('[data-k=go]').onclick=()=>{ close(); tourGo(0); };
-  m.querySelector('[data-k=demo]').onclick=()=>{ close(); demoRun(); };
-  const map={0:2,1:4,2:6,3:7,4:9,5:10,6:11};
-  m.querySelectorAll('.cjm .st').forEach(n=>n.onclick=()=>{ close(); tourGo(map[n.dataset.i]); });
+  const help=modal('Как работать с книгой', '<p>Задайте вопрос по модели или опишите изменение своими словами. Агент найдёт строки, проверит связи и покажет результат с источниками. Сценарий можно продолжить следующим сообщением.</p>', 'Понятно', ()=>{});
+  help.querySelector('[data-k=cancel]').hidden=true;
 }
-let tourTimer=null;
-function tourEnd(){ clearInterval(tourTimer); if(tourEls){ Object.values(tourEls).forEach(n=>n.remove()); tourEls=null; } tourI=-1; window.removeEventListener('resize',tourPlace); document.removeEventListener('keydown',tourKey); }
-function tourKey(e){ if(e.key==='Escape') tourEnd(); else if(e.key==='ArrowRight') tourGo(tourI+1); else if(e.key==='ArrowLeft') tourGo(tourI-1); }
-function tourGo(i){
-  if(i<0) i=0;
-  if(i>=TOUR.length){ tourEnd(); return; }
-  tourI=i;
-  if(!tourEls){
-    tourEls={block:el('<div class="tour-block"></div>'), hole:el('<div class="tour-hole"></div>'), pop:el('<div class="tour-pop"></div>')};
-    Object.values(tourEls).forEach(n=>document.body.appendChild(n));
-    tourEls.block.onclick=()=>{}; window.addEventListener('resize',tourPlace); tourTimer=setInterval(tourPlace, 500); document.addEventListener('keydown',tourKey);
-  }
-  const st=TOUR[i];
-  tourEls.pop.innerHTML=`<div class="stage">${esc(st.stage)}</div><h3>${esc(st.title)}</h3>${st.html}
-    <div class="tour-nav"><div class="tour-dots">${TOUR.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>
-    <button class="btn" data-k="skip">Закрыть</button>${i?'<button class="btn" data-k="prev">←</button>':''}<button class="primary" data-k="next">${i===TOUR.length-1?'Готово':'Далее →'}</button></div>`;
-  tourEls.pop.querySelector('[data-k=skip]').onclick=tourEnd;
-  const pv=tourEls.pop.querySelector('[data-k=prev]'); if(pv) pv.onclick=()=>tourGo(i-1);
-  tourEls.pop.querySelector('[data-k=next]').onclick=()=>tourGo(i+1);
-  if(st.action==='demo' && !document.querySelector('.demo-tag')) demoRun();
-  tourPlace();
-}
-function tourPlace(){
-  if(!tourEls) return;
-  const st=TOUR[tourI], t=document.querySelector(st.sel), hole=tourEls.hole, pop=tourEls.pop;
-  const vw=window.innerWidth, vh=window.innerHeight, pw=Math.min(360, vw-24), ph=pop.offsetHeight||220;
-  let r = t && t.offsetParent!==null ? t.getBoundingClientRect() : null;
-  if(st.sel==='#provider' && t) r=t.parentElement.getBoundingClientRect();
-  if(!r || r.width===0){ hole.style.cssText+=`;left:${vw/2}px;top:${vh/2}px;width:0;height:0`; pop.style.left=(vw-pw)/2+'px'; pop.style.top=(vh-ph)/2+'px'; return; }
-  const pad=6, R={l:Math.max(4,r.left-pad), t:Math.max(4,r.top-pad), w:Math.min(r.width+pad*2, vw-8), h:Math.min(r.height+pad*2, vh-8)};
-  Object.assign(hole.style,{left:R.l+'px',top:R.t+'px',width:R.w+'px',height:R.h+'px'});
-  let left, top;
-  if(R.h > vh*0.55 && R.w > vw*0.4){ left=R.l+R.w-pw-16; top=R.t+R.h-ph-16; }
-  else if(R.t+R.h+ph+14 < vh){ top=R.t+R.h+12; left=R.l; }
-  else if(R.t-ph-14 > 0){ top=R.t-ph-12; left=R.l; }
-  else if(R.l+R.w+pw+14 < vw){ left=R.l+R.w+12; top=Math.max(12, Math.min(vh-ph-12, R.t)); }
-  else { left=Math.max(12, R.l-pw-12); top=Math.max(12, Math.min(vh-ph-12, R.t)); }
-  pop.style.left=Math.max(12, Math.min(vw-pw-12, left))+'px'; pop.style.top=Math.max(12, Math.min(vh-ph-12, top))+'px';
-}
-try{ if(typeof showCreditReview!=='function' && !localStorage.getItem('cf_tour_seen')){ localStorage.setItem('cf_tour_seen','1'); setTimeout(tourStart, 600); } }catch(e){}
 
-/* ── журнал расчётов и индикатор занятости ── */
 const SRC={engine:'пересчёт',llm:'LLM',tool:'инстр.',progress:'шаг',status:'статус',error:'ошибка',op:'задача',app:'app'};
 function toggleLog(force){ const d=$('#logDrawer'); const open = force===undefined ? !d.classList.contains('open') : force; d.classList.toggle('open', open); if(open){ const l=$('#logList'); l.scrollTop=l.scrollHeight; } }
 function logLine(x){
@@ -1894,7 +1693,7 @@ function pulse(p){
   const o=p.ops[0]; const slow=o.idle>20;
   b.className='busy on'+(slow?' slow':'');
   const txt=`${o.name} · ${mmss(o.elapsed)}${o.step?' · '+o.step:''}${slow?` · ${mmss(o.idle)} без новых событий (идёт пересчёт)`:''}`;
-  t.textContent=txt; st.textContent=txt + (p.ops.length>1?` (+${p.ops.length-1} в очереди)`:'');
+  t.textContent='Агент работает'; st.textContent=txt + (p.ops.length>1?` (+${p.ops.length-1} в очереди)`:'');
   $('#btnStop').style.display=SID?'':'none';
 }
 let LOGSEQ=0;

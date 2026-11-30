@@ -22,7 +22,7 @@ async function main() {
     });
     await page.goto(url);
     await page.locator('#file').setInputFiles(model);
-    await page.getByRole('button',{name:'Открыть справочник модели'}).click();
+    await page.getByRole('button',{name:'Справочник',exact:true}).click();
     const explorer=page.locator('.model-explorer');
     await explorer.locator('[data-query]').fill(driverB);
     await explorer.locator('[data-parameters] button').first().click();
@@ -30,10 +30,6 @@ async function main() {
     await page.locator('.scenario-builder [data-field=source]').first().waitFor();
     assert.ok(await page.locator('.scenario-builder [data-field=source]').first().inputValue());
     assert.equal(await explorer.isVisible(),false);
-    await page.locator('.credit-workbench').getByRole('button',{name:'Обзор',exact:true}).click();
-    await explorer.getByRole('button',{name:'Закрыть справочник'}).click();
-    const scenarios = page.locator('.credit-workbench').getByRole('button',{name:'Сценарии',exact:true});
-    await scenarios.click();
     const form = page.locator('.scenario-builder');
     const preview = form.getByRole('button',{name:'Проверить план'});
     const run = form.getByRole('button',{name:'Пересчитать в Excel'});

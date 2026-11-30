@@ -127,6 +127,10 @@ def execute_excel_scenario(s, args, emit):
         inputs=[{k: v for k, v in item.items() if k != "paths"} for item in plan["inputs"]],
         metrics=[{k: v for k, v in item.items() if k != "target_formula"} for item in plan["metrics"]],
     )
+    verified["formula_paths"] = [
+        {"source": item["source"], "target": match["target"], "cells": match["path"]}
+        for item in plan["inputs"] for match in item["paths"] if match["status"] == "found"
+    ]
     history = s.verified_scenarios
     if len(history) >= 20:
         del history[next(iter(history))]
@@ -149,6 +153,43 @@ def get_verified_excel_scenario(s, args, emit):
          "metrics": [v["target"] for v in item["metrics"]]}
         for key, item in reversed(history.items())
     ]}
+
+
+def revise_excel_scenario(s, args, emit):
+    """Сохраняет привязки выбранного сценария и готовит новый план с указанными изменениями."""
+    plan_id = args.get("plan_id") or getattr(s, "active_scenario_id", None)
+    run = s.verified_scenarios.get(plan_id)
+    if not run or not run["rollback_verified"]:
+        raise ValueError("Уточните, какой проверенный сценарий нужно продолжить.")
+    changes = args.get("changes", [])
+    by_ref = {item["source"]: item for item in changes}
+    if len(by_ref) != len(changes) or not by_ref.keys() <= {item["source"] for item in run["inputs"]}:
+        raise ValueError("Укажите разные входы из выбранного сценария.")
+    shocks = []
+    for item in run["inputs"]:
+        ref = item["source"]
+        change = by_ref.get(ref, {})
+        op = change.get("op", item["operation"])
+        old_value = item.get("requested_pct") if item["operation"] == "pct" else item.get("requested_change")
+        value = change.get("value", old_value if op == item["operation"] else None)
+        periods = change.get("source_periods")
+        selectors = [{"source": ref}]
+        if periods:
+            sheet, row, _ = cells.cell(s.idx, ref)
+            row_ref = f"{cells.quote_sheetname(sheet)}!{row}"
+            selectors = [{"source": row_ref, "source_period": period} for period in periods]
+        for selector in selectors:
+            shock = {**selector, "op": op, "value": value}
+            if op == "pp":
+                shock["percent_scale"] = change.get("percent_scale", item.get("percent_scale"))
+            shocks.append(shock)
+    metrics = [{"target": item["target"]} for item in run["metrics"]]
+    if periods := args.get("output_periods"):
+        rows = dict.fromkeys(cells.cell(s.idx, item["target"])[:2] for item in run["metrics"])
+        metrics = [{"target": f"{cells.quote_sheetname(sheet)}!{row}", "period": period}
+                   for sheet, row in rows for period in periods]
+    return prepare_excel_scenario(s, {"shocks": shocks, "metrics": metrics,
+                                      "experiment_reason": args.get("experiment_reason")}, emit)
 
 
 def format_verified_excel_scenario(result):
@@ -232,6 +273,22 @@ TOOLS_SCENARIO = [
          "plan_id": {"type": "string"},
          "compare_individual": {"type": "boolean", "description": "Сначала измерить эффект каждого входа отдельно"},
      }, "required": ["plan_id"]}},
+    {"name": "revise_excel_scenario", "fn": revise_excel_scenario,
+     "description": "Переподготовить проверенный сценарий на живой базе по уточнению пользователя. "
+                    "Сохраняет привязки и параметры, которых уточнение не касалось. Для запуска передай новый "
+                    "plan_id в execute_excel_scenario.",
+     "parameters": {"type": "object", "properties": {
+         "plan_id": {"type": "string", "description": "По умолчанию последний сценарий текущей задачи"},
+         "changes": {"type": "array", "items": {"type": "object", "properties": {
+             "source": {"type": "string", "description": "Точный адрес входа из проверенного сценария"},
+             "source_periods": {"type": "array", "items": {"type": "string"},
+                                "description": "Заменить ячейку на периоды той же строки"},
+             "op": INPUT_CHANGE_PROPERTIES["op"], "value": INPUT_CHANGE_PROPERTIES["value"],
+             "percent_scale": INPUT_CHANGE_PROPERTIES["percent_scale"],
+         }, "required": ["source"]}},
+         "output_periods": {"type": "array", "items": {"type": "string"}},
+         "experiment_reason": {"type": "string"},
+     }}},
     {"name": "get_verified_excel_scenario", "fn": get_verified_excel_scenario,
      "description": "Найти подтверждённые результаты текущей загрузки без нового пересчёта. С plan_id читает "
                     "конкретный результат и измеренные эффекты. Это исторический снимок, он не подтверждает текущую базу.",

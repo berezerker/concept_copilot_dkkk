@@ -393,3 +393,32 @@ def reconcile(s, args):
             "evidence": [{"ref": cells.ref_for(node), "value": value,
                           "label": cells.row_info(s.idx, node).label, "unit": cells.row_info(s.idx, node).unit}
                          for node, value in zip(nodes, readings)]}
+
+
+def conclusion(s, plan_id):
+    """Подготовить документ по выбранному проверенному расчёту."""
+    from ..agent.tools_scenario import format_verified_excel_scenario
+
+    run = s.verified_scenarios.get(plan_id)
+    if not run or not run["rollback_verified"]:
+        raise ValueError("Подтверждённый расчёт для этой книги не найден.")
+    try:
+        covenant = covenant_result(s, plan_id)
+    except ValueError as exc:
+        covenant = {"status": "incomplete", "detail": str(exc)}
+    lines = ["# Черновик кредитного заключения", "", f"Модель: {s.card['file']}",
+             f"Версия файла: {run['file_hash']}", f"Пересчёт: {run['verified_at']}", ""]
+    if covenant["status"] in ("breached", "met"):
+        rule = covenant["rule"]
+        lines += [f"Ковенант: {rule['name']} {rule['op']} {rule['threshold']:g}. {rule['source']}.",
+                  f"Строка: {rule['sheet']}!{rule['row']}. Периоды: {', '.join(rule['periods'])}."]
+        if breach := covenant["first_breach"]:
+            lines += [f"Первое нарушение: {breach['period']}. Значение: {breach['after']:.10g}."]
+        else:
+            lines += ["Ковенант соблюдён в выбранных периодах сценария."]
+        gap = covenant["minimum_headroom"]
+        lines += [f"Минимальный запас: {gap['headroom']:.10g} ({gap['period']}).", ""]
+    else:
+        lines += [covenant.get("detail", "Статус ковенанта требует подтверждения условий сделки."), ""]
+    lines += [format_verified_excel_scenario(run)]
+    return {"markdown": "\n".join(lines), "covenant": covenant, "run": run}

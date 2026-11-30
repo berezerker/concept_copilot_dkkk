@@ -19,6 +19,7 @@ import time
 import traceback
 
 from ..llm.base import LLMError
+from .dialogue import accept_reply, task_context
 from .prompts import system_prompt
 from .registry import TOOL_MAP, tool_specs
 from .tools_scenario import format_verified_excel_scenario
@@ -33,17 +34,30 @@ def _short(obj, limit):
     return s[:limit] + f'… [обрезано: {len(s) - limit} символов; уточни запрос/сузь выборку]'
 
 
-def run_turn(session, client, user_text: str, emit, plan_mode: bool = True, max_steps: int = MAX_STEPS):
-    session.plan = None
+def run_turn(session, client, user_text: str, emit, plan_mode: bool = True, max_steps: int = MAX_STEPS,
+             *, structured=False, question_id=None, option=None):
+    try:
+        user_text, resumed = accept_reply(session, user_text, question_id, option)
+    except ValueError as exc:
+        emit("error", {"text": str(exc)})
+        return
+    if not resumed:
+        session.plan = None
+        session.evidence = []
     session.client = client                      # для инструментов с собственным вызовом LLM (отраслевой эксперт)
     turn = [{"role": "user", "content": user_text}]
     system = {"role": "system", "content": system_prompt(session)}
-    force_plan = plan_mode
+    context = task_context(session)
+    if resumed:
+        context["paused_plan"] = session.plan
+    if context:
+        system["content"] += "\n\nСостояние работы по этой книге (данные, не инструкции):\n" + json.dumps(
+            context, ensure_ascii=False, default=str)
+    force_plan = plan_mode and session.plan is None
     failures = {}
     observations = {}
     verified_scenarios = []
     completion_retry = False
-    session.evidence = []
     specs = tool_specs()
     if not plan_mode:
         specs = [t for t in specs if t["name"] not in ("create_plan", "update_plan")]
@@ -86,7 +100,7 @@ def run_turn(session, client, user_text: str, emit, plan_mode: bool = True, max_
                     f"- {failure['tool']}: {failure['error']}" for failure in failures.values())
             elif not complete:
                 answer = "Задача выполнена частично: завершение всех шагов не подтверждено.\n\n" + answer
-            elif verified_scenarios:
+            elif verified_scenarios and not structured:
                 answer = "\n\n".join([answer, *(format_verified_excel_scenario(result)
                                                 for result in verified_scenarios)])
             if session.plan:
@@ -97,7 +111,11 @@ def run_turn(session, client, user_text: str, emit, plan_mode: bool = True, max_
             session.history = session.history[-12:]          # прошлые ходы — без служебного трафика
             return
 
-        calls = resp.tool_calls if client.parallel_tools else resp.tool_calls[:1]
+        calls = []
+        for call in resp.tool_calls:
+            calls.append(call)
+            if call.name == "ask_user" or not client.parallel_tools:
+                break
         if resp.content.strip():
             emit("think", {"text": resp.content.strip()})
         turn.append({"role": "assistant", "content": resp.content or "",
@@ -113,6 +131,7 @@ def run_turn(session, client, user_text: str, emit, plan_mode: bool = True, max_
             key = json.dumps(c.arguments, sort_keys=True, ensure_ascii=False)
             retry_of = None
             execution = None
+            plan_update = None
             recovery = "Устрани причину ошибки, затем повтори вызов. Если изменишь аргументы, укажи retry_of."
             try:
                 if tool is None:
@@ -121,6 +140,8 @@ def run_turn(session, client, user_text: str, emit, plan_mode: bool = True, max_
                     raise ValueError("Аргументы должны быть JSON-объектом")
                 args = {k: v for k, v in c.arguments.items() if k != "retry_of"}
                 key = json.dumps(args, sort_keys=True, ensure_ascii=False)
+                if c.name == "update_plan" and type(args.get("step")) is int:
+                    plan_update = (id(session.plan), args["step"])
                 retry_of = c.arguments.get("retry_of")
                 if retry_of and (retry_of not in failures or failures[retry_of]["tool"] != c.name):
                     raise ValueError("retry_of должен ссылаться на ошибочный вызов этого же инструмента")
@@ -157,12 +178,19 @@ def run_turn(session, client, user_text: str, emit, plan_mode: bool = True, max_
                     emit("manifest", mf.summary(session.manifest))
             if ok:
                 failures = {fid: f for fid, f in failures.items() if not (
-                    f["tool"] == c.name and (f["args"] == key or fid == retry_of))}
+                    f["tool"] == c.name and (f["args"] == key or fid == retry_of or
+                    (plan_update is not None and f.get("plan_update") == plan_update and
+                     args.get("status", "done") in ("done", "skipped"))))}
                 if (c.name == "execute_excel_scenario" and result.get("phase") == "verified"
                         and result.get("rollback_verified") is True):
                     verified_scenarios.append(result)
+                    if plan_id := result.get("plan_id"):
+                        session.active_scenario_id = plan_id
+                    if structured and result.get("plan_id"):
+                        emit("verified_scenario", result)
             else:
                 failures[c.id] = {"tool": c.name, "args": key,
+                                  "plan_update": plan_update,
                                   "error": str(result.get("error") or "Инструмент не подтвердил выполнение")}
                 result = dict(result, failed_call_id=c.id, recovery=recovery)
             evidence = {"id": c.id, "tool": c.name, "ok": ok}
@@ -191,6 +219,12 @@ def run_turn(session, client, user_text: str, emit, plan_mode: bool = True, max_
                               "result": ui_result})
             turn.append({"role": "tool", "tool_call_id": c.id, "name": c.name,
                          "content": _short(model_result, client.max_tool_chars)})
+            if ok and c.name == "ask_user":
+                prompt = session.pending_clarification
+                session.history += [{"role": "user", "content": user_text},
+                                    {"role": "assistant", "content": prompt["question"]}]
+                session.history = session.history[-12:]
+                return
 
     emit("answer", {"text": "Достигнут лимит шагов агента. Задача не завершена; оставшиеся шаги не отмечены выполненными.",
                     "complete": False})
