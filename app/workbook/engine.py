@@ -465,24 +465,28 @@ class ExcelEngine(CalcEngine):
         name = os.path.basename(path)
         expected = os.path.realpath(path)
 
-        def matches(book):
-            return book.name == name and os.path.realpath(book.fullname) == expected
+        def opened_book():
+            # Iterating xlwings.Books on Mac yields positional references. They can point
+            # to a different workbook as soon as an unrelated book is closed.
+            try:
+                book = self.app.books[name]
+            except KeyError:
+                return None
+            if os.path.realpath(book.fullname) != expected:
+                raise RuntimeError("В Excel открыта одноимённая книга по другому пути. "
+                                   "Для расчёта нужна рабочая копия текущей загрузки.")
+            return book
 
         def wait_book(nm, timeout=180):
             t0 = time.time()
             while time.time() - t0 < timeout:
-                for b in self.app.books:
-                    if matches(b):
-                        return b
+                if (book := opened_book()) is not None:
+                    return book
                 time.sleep(0.5)
             raise RuntimeError(f"книга {nm} не появилась в Excel за {timeout} с (не нажат запрос доступа?)")
 
-        for b in self.app.books:                        # уже открыта (повторная загрузка / переподключение)
-            if matches(b):
-                return b
-            if b.name == name:
-                raise RuntimeError("В Excel открыта одноимённая книга по другому пути. "
-                                   "Для расчёта нужна рабочая копия текущей загрузки.")
+        if (book := opened_book()) is not None:
+            return book
         # Сначала через LaunchServices (как двойной клик в Finder): Excel получает доступ к файлу от системы
         # и НЕ показывает «Предоставить доступ». AppleScript-открытие (books.open) — только запасной путь.
         try:
@@ -491,9 +495,10 @@ class ExcelEngine(CalcEngine):
         except Exception as e:
             errors.append(f"open -a: {type(e).__name__}: {e}")
         try:
-            book = self.app.books.open(path)
-            if not matches(book):
-                raise RuntimeError("Открытая книга Excel не совпадает с рабочей копией")
+            self.app.books.open(path)
+            book = opened_book()
+            if book is None:
+                raise RuntimeError("Рабочая копия не появилась в Excel")
             return book
         except Exception as e:
             errors.append(f"xlwings open: {type(e).__name__}: {e}")

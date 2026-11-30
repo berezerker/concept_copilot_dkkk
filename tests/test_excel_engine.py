@@ -154,5 +154,30 @@ def test_coalesce():
     print("coalesce ok")
 
 
+def test_mac_open_uses_named_workbook_reference():
+    from app.workbook.engine import ExcelEngine
+    path = "/tmp/working-copy.xlsx"
+    book = types.SimpleNamespace(name="working-copy.xlsx", fullname=path)
+
+    class MacBooks:
+        def __iter__(self):
+            raise AssertionError("Не используйте позиционные ссылки Excel")
+
+        def __getitem__(self, name):
+            assert name == book.name
+            return book
+
+    engine = ExcelEngine.__new__(ExcelEngine)
+    engine.app = types.SimpleNamespace(books=MacBooks())
+    assert engine._open_mac(path) is book
+    try:
+        engine._open_mac("/different/working-copy.xlsx")
+    except RuntimeError as exc:
+        assert "по другому пути" in str(exc)
+    else:
+        raise AssertionError("Движок принял одноимённую книгу с другим путём")
+
+
 if __name__ == "__main__":
     test_coalesce()
+    test_mac_open_uses_named_workbook_reference()
