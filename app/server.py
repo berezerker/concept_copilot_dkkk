@@ -33,6 +33,12 @@ def index():
     return FileResponse(os.path.join(STATIC, "index.html"), headers={"Cache-Control": "no-store"})
 
 
+@app.get("/workbook-chat.js")
+def workbook_chat_script():
+    return FileResponse(os.path.join(STATIC, "workbook-chat.js"), media_type="text/javascript",
+                        headers={"Cache-Control": "no-store"})
+
+
 @app.get("/api/version")
 def version():
     return {"version": APP_VERSION}
@@ -69,7 +75,7 @@ def _load_into_session(path, filename, session_id=None, keep=False):
     from .logbus import BUS
     oid = BUS.begin(f"Загрузка модели «{filename}»", s.id)
     try:
-        with s.lock:
+        with s.chat_lock, s.lock:
             card = s.load(path, filename, config.cache_dir(), config.env("CF_ENGINE"),
                           progress=lambda m: (BUS.log(m, "progress", sid=s.id), BUS.step(oid, m)))
         BUS.end(oid, True, f"{card['sheets_total']} листов, {card['formulas_total']} формул, движок: "
@@ -108,8 +114,9 @@ def upload_path(req: PathIn):
     t0 = time.time()
     oid = BUS.begin(f"Загрузка модели «{os.path.basename(p)}»", s.id)
     try:
-        card = s.load(p, os.path.basename(p), config.cache_dir(), config.env("CF_ENGINE"),
-                      progress=lambda m: (BUS.log(m, "progress", sid=s.id), BUS.step(oid, m)))
+        with s.chat_lock, s.lock:
+            card = s.load(p, os.path.basename(p), config.cache_dir(), config.env("CF_ENGINE"),
+                          progress=lambda m: (BUS.log(m, "progress", sid=s.id), BUS.step(oid, m)))
         BUS.end(oid, True, f"движок: {s.engine.name if s.engine_open else 'нет — ' + str(s.engine_error)[:120]}")
     except Exception as e:
         BUS.end(oid, False, str(e)[:200])
@@ -126,6 +133,9 @@ class ChatIn(BaseModel):
     provider: str = "mock"
     model: str | None = None
     plan_mode: bool = True
+    structured: bool = False
+    question_id: str | None = None
+    option: int | None = Field(default=None, ge=0, le=3)
 
 
 @app.post("/api/chat")
@@ -134,9 +144,12 @@ def chat(req: ChatIn):
     client = _client(req.provider, req.model, s.id)
     def job(emit):
         from .logbus import wait_lock
-        with wait_lock(s.lock, emit, s.id):
-            _ensure_sem(s, client, emit)
-        run_turn(s, client, req.message, emit, plan_mode=req.plan_mode)
+        with wait_lock(s.chat_lock, emit, s.id):
+            if not req.structured:
+                with wait_lock(s.lock, emit, s.id):
+                    _ensure_sem(s, client, emit)
+            run_turn(s, client, req.message, emit, plan_mode=req.plan_mode, structured=req.structured,
+                     question_id=req.question_id, option=req.option)
     return _sse(job, "Агент: " + req.message[:60], s.id)
 
 
@@ -505,6 +518,137 @@ def model_manifest(session_id: str):
         return s.refresh_manifest() or mf.build(s)
 
 
+class CreditProfilesIn(BaseModel):
+    file_hash: str
+    profiles: list[str] | None = Field(max_length=16)
+
+
+class CreditCovenantIn(BaseModel):
+    file_hash: str
+    metric: str
+    sheet: str
+    row: int
+    threshold: float = Field(allow_inf_nan=False)
+    op: str
+    source: str = Field(min_length=1, max_length=240)
+    periods: list[str] = Field(min_length=1, max_length=180)
+
+
+class CreditApplicabilityIn(BaseModel):
+    file_hash: str
+    applies: bool | None
+    source: str = Field(default="", max_length=240)
+
+
+class CreditReconciliationIn(BaseModel):
+    file_hash: str
+    definition: str
+    period: str
+    refs: list[str] = Field(min_length=3, max_length=3)
+    sign: int
+    tolerance: float = Field(ge=0, allow_inf_nan=False)
+    source: str = Field(min_length=1, max_length=240)
+    comparable_basis: bool
+
+@app.get("/api/credit-review/{session_id}")
+def credit_review(session_id: str):
+    from .workbook.credit_review import inspect
+    s = _session(session_id)
+    with s.lock:
+        return inspect(s)
+
+
+@app.post("/api/credit-review/{session_id}/profiles")
+def credit_review_profiles(session_id: str, req: CreditProfilesIn):
+    from .workbook.credit_review import inspect, set_profiles
+    s = _session(session_id)
+    with s.lock:
+        if req.file_hash != s.idx.file_hash:
+            raise HTTPException(409, "Книга изменилась. Откройте проверку заново.")
+        try:
+            set_profiles(s, req.profiles)
+        except ValueError as exc:
+            raise HTTPException(400, str(exc)) from exc
+        return inspect(s)
+
+
+@app.post("/api/credit-review/{session_id}/covenant")
+def credit_review_covenant(session_id: str, req: CreditCovenantIn):
+    from .workbook.credit_review import confirm_covenant
+    s = _session(session_id)
+    with s.lock:
+        if req.file_hash != s.idx.file_hash:
+            raise HTTPException(409, "Книга изменилась. Откройте проверку заново.")
+        try:
+            return confirm_covenant(s, req.model_dump())
+        except ValueError as exc:
+            raise HTTPException(400, str(exc)) from exc
+
+
+@app.post("/api/credit-review/{session_id}/checks/{check_id}")
+def credit_review_applicability(session_id: str, check_id: str, req: CreditApplicabilityIn):
+    from .workbook.credit_review import inspect, set_applicability
+    s = _session(session_id)
+    with s.lock:
+        if req.file_hash != s.idx.file_hash:
+            raise HTTPException(409, "Книга изменилась. Откройте проверку заново.")
+        try:
+            set_applicability(s, check_id, req.applies, req.source)
+        except ValueError as exc:
+            raise HTTPException(400, str(exc)) from exc
+        return inspect(s)
+
+@app.get("/api/credit-review/{session_id}/covenant")
+def credit_review_covenant_result(session_id: str, plan_id: str | None = None):
+    from .workbook.credit_review import covenant_result
+    s = _session(session_id)
+    with s.lock:
+        try:
+            return covenant_result(s, plan_id)
+        except (ValueError, RuntimeError) as exc:
+            raise HTTPException(400, str(exc)) from exc
+
+
+@app.get("/api/credit-review/{session_id}/conclusion")
+def credit_review_conclusion(session_id: str, plan_id: str):
+    from .workbook.credit_review import conclusion
+    s = _session(session_id)
+    with s.lock:
+        try:
+            return conclusion(s, plan_id)
+        except ValueError as exc:
+            raise HTTPException(404, str(exc)) from exc
+
+
+@app.post("/api/credit-review/{session_id}/reconcile")
+def credit_review_reconcile(session_id: str, req: CreditReconciliationIn):
+    from .workbook.credit_review import reconcile
+    s = _session(session_id)
+    with s.lock:
+        if req.file_hash != s.idx.file_hash:
+            raise HTTPException(409, "Книга изменилась. Откройте проверку заново.")
+        try:
+            return reconcile(s, req.model_dump())
+        except (ValueError, KeyError, RuntimeError) as exc:
+            raise HTTPException(400, str(exc)) from exc
+
+
+@app.get("/api/workbook-source/{session_id}")
+def workbook_source(session_id: str, ref: str):
+    from .workbook import cell_trace as cells
+    s = _session(session_id)
+    with s.lock:
+        try:
+            node = cells.cell(s.idx, ref)
+        except (KeyError, ValueError) as exc:
+            raise HTTPException(404, str(exc)) from exc
+        row = cells.row_info(s.idx, node)
+        period = cells.period_at(s.idx, node)
+        return {"ref": cells.ref_for(node), "label": row.label, "unit": row.unit,
+                "period": str(period) if period is not None else None,
+                "value": row.values.get(node[2]), "formula": row.formulas.get(node[2])}
+
+
 @app.get("/api/manifest/{session_id}/parameters/{parameter_id}")
 def model_parameter(session_id: str, parameter_id: str):
     from .workbook.cell_trace import numeric, period_at, ref_for
@@ -600,7 +744,14 @@ def confirm_binding(session_id: str, req: BindingIn):
         return {"binding": result, "manifest": summary(s.manifest), "card": s.card}
 
 
-class CellStressIn(BaseModel):
+class InputChangeIn(BaseModel):
+    pct: float | None = Field(default=None, allow_inf_nan=False)
+    op: str | None = None
+    value: float | None = Field(default=None, allow_inf_nan=False)
+    percent_scale: str | None = None
+
+
+class CellStressIn(InputChangeIn):
     target: str | None = None
     metric: str | None = None
     period: str | None = None
@@ -608,7 +759,6 @@ class CellStressIn(BaseModel):
     query: str | None = None
     source: str | None = None
     parameter: str | None = None
-    pct: float | None = None
     file_hash: str | None = None
     expected_input: float | None = None
     run: bool = False
@@ -632,11 +782,10 @@ def cell_stress(session_id: str, req: CellStressIn):
             raise HTTPException(400, str(exc)) from exc
 
 
-class ScenarioShockIn(BaseModel):
+class ScenarioShockIn(InputChangeIn):
     source: str | None = None
     parameter: str | None = None
     source_period: str | None = None
-    pct: float
 
 
 class ScenarioMetricIn(BaseModel):

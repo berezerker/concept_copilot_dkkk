@@ -9,9 +9,11 @@ from unittest.mock import patch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from app.agent.harness import run_turn
+from app.agent.dialogue import ask_user
 from app.agent.kpki import run_kpki
 from app.agent.tools import t_create_plan, t_update_plan
 from app.agent.tools_credit import t_stress_pack
+from app.agent.tools_scenario import revise_excel_scenario
 from app.llm.base import LLMClient, LLMResponse, ToolCall
 from app.workbook.transaction import RestorationError
 
@@ -29,6 +31,47 @@ class Script(LLMClient):
 
 
 class Harness(unittest.TestCase):
+    def test_clarification_pauses_plan_and_resumes_with_selected_option(self):
+        state = SimpleNamespace(plan=None, history=[], id="choice-test", lock=threading.Lock())
+        calls = []
+        tools = {"create_plan": {"fn": t_create_plan}, "update_plan": {"fn": t_update_plan},
+                 "ask_user": {"fn": ask_user}, "work": {"fn": lambda *_: calls.append("work") or {"ok": True}}}
+        question = call("ask_user", question="Какое покрытие взять?",
+                        options=[{"label": "Покрытие по договору"}, {"label": "Покрытие с новым долгом"}])
+        question.tool_calls.append(ToolCall("unexpected", "work", {}))
+        resumed = Script([call("work"), call("update_plan", step=1)])
+        events = []
+        emit = lambda kind, data: events.append((kind, data))
+        with patch("app.agent.harness.system_prompt", return_value="test"), patch("app.agent.harness.TOOL_MAP", tools):
+            run_turn(state, Script([call("create_plan", steps=["Проверить покрытие"]), question]), "Проверь", emit)
+            self.assertEqual(calls, [])
+            self.assertEqual(state.plan["steps"][0]["status"], "pending")
+            self.assertFalse(any(kind == "answer" for kind, _ in events))
+            pending = state.pending_clarification["id"]
+            with patch.object(resumed, "chat", wraps=resumed.chat) as requests:
+                run_turn(state, resumed, "", emit, question_id=pending, option=1)
+            self.assertIn("paused_plan", requests.call_args_list[0].args[0][0]["content"])
+            self.assertEqual(state.history[-2]["content"], "Покрытие с новым долгом")
+            self.assertTrue(events[-1][1]["complete"])
+            run_turn(state, Script([]), "", emit, question_id=pending, option=1)
+            self.assertEqual(events[-1][0], "error")
+            self.assertEqual(calls, ["work"])
+
+    def test_revision_preserves_binding_and_original_operation(self):
+        run = {"rollback_verified": True, "inputs": [
+            {"source": "'Ставки'!D8", "operation": "pp", "requested_change": 2, "percent_scale": "fraction"},
+            {"source": "'Сбыт'!D51", "operation": "pct", "requested_pct": -10},
+        ], "metrics": [{"target": "'Модель'!E9"}]}
+        state = SimpleNamespace(active_scenario_id="last", verified_scenarios={"last": run})
+        with patch("app.agent.tools_scenario.prepare_excel_scenario") as prepare:
+            revise_excel_scenario(state, {"changes": [{"source": "'Сбыт'!D51", "value": -5}]}, None)
+        args = prepare.call_args.args[1]
+        self.assertEqual(args["shocks"], [
+            {"source": "'Ставки'!D8", "op": "pp", "value": 2, "percent_scale": "fraction"},
+            {"source": "'Сбыт'!D51", "op": "pct", "value": -5},
+        ])
+        self.assertEqual(args["metrics"], [{"target": "'Модель'!E9"}])
+
     def test_verified_scenario_results_reach_final_answer(self):
         result = {
             "phase": "verified", "rollback_verified": True,
